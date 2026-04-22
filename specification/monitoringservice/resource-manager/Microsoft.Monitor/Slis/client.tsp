@@ -6,10 +6,11 @@ using Azure.ClientGenerator.Core;
 #suppress "@azure-tools/typespec-azure-resource-manager/missing-operations-endpoint" "Operations API was moved to its own service."
 namespace Microsoft.Monitor;
 
-// Mark SloView preview operations and their exclusively-used models as internal.
-// Shared models (EvaluationType, BaselineProperties, Signal, etc.) remain public
-// because they are also used by the public Slis interface.
-@@access(Access.internal, SloView.sliSignalPreview);
-@@access(Access.internal, SignalPreviewSliProperties);
-@@access(Access.internal, PreviewType);
-@@access(Access.internal, KqlmQueryResult);
+// Only generate a client for the Slis interface.
+// SloView (sliSignalPreview) is intentionally excluded — it is an internal
+// preview API not meant for public consumption. By explicitly marking only
+// Slis as a @client, the SDK generators will not create a client for SloView.
+@@client(Slis, {
+  name: "SlisClient",
+  service: Microsoft.Monitor,
+});
